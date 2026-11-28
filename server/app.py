@@ -479,9 +479,9 @@ async def live_dashboard():
   const TIPS = [
     "ⓘ Agents must read_logs before acting — blind remediation triggers -0.10 penalty",
     "ⓘ Collateral damage: restarting healthy services costs -0.15",
-    "ⓘ 7 tasks · 14 actions · Dense reward shaping · Semantic diagnosis matching",
+    "ⓘ 10 tasks · 14 actions · Dense reward shaping · Semantic diagnosis matching",
     "ⓘ Curriculum Engine adapts difficulty to agent performance",
-    "ⓘ Dual-Agent Mode: Observer sees logs, Responder sees metrics",
+    "ⓘ Multi-Agent Mode: Investigator gathers evidence, Responder takes remediation actions",
     "ⓘ Grader clamped to (0.001, 0.999) for GRPO advantage stability",
     "ⓘ Hard task: all services green — signal buried in business metrics"
   ];
@@ -1056,7 +1056,7 @@ def dashboard():
             <div class="hero-badge">⚡ OpenEnv Compliant · Meta × PyTorch × HuggingFace</div>
             <h1 class="hero-title">ARIA</h1>
             <div class="hero-subtitle">Adaptive Reward & Incident Architecture</div>
-            <p class="hero-desc">The first OpenEnv RL environment for production incident response.<br>7 tasks · 14 actions · Curriculum · Dual-agent · Trained Llama-3.1-8B</p>
+            <p class="hero-desc">The first OpenEnv RL environment for production incident response.<br>10 tasks · 14 actions · Curriculum · Multi-agent · Trained Llama-3.1-8B</p>
             
             <div class="hero-buttons">
                 <a href="/docs" class="btn-primary">Try Live API &rarr;</a>
@@ -1064,7 +1064,7 @@ def dashboard():
             </div>
             
             <div class="hero-stats">
-                <div class="stat-card"><div class="stat-val">7</div><div class="stat-label">Tasks</div></div>
+                <div class="stat-card"><div class="stat-val">10</div><div class="stat-label">Tasks</div></div>
                 <div class="stat-card"><div class="stat-val">14</div><div class="stat-label">Actions</div></div>
                 <div class="stat-card"><div class="stat-val">&infin;</div><div class="stat-label">Scenarios</div></div>
                 <div class="stat-card"><div class="stat-val">0.99</div><div class="stat-label">Max Score</div></div>
@@ -1073,7 +1073,7 @@ def dashboard():
         
         <section class="fade-in">
             <h2 class="section-title">Environment Tasks</h2>
-            <p class="section-subtitle">Eight scenarios of escalating operational complexity</p>
+            <p class="section-subtitle">Ten scenarios of escalating operational complexity — from simple service restarts to real-world DNS outages, WAF regressions, and thundering herd failures</p>
             <div class="task-grid" id="task-grid"><div style="grid-column: 1/-1; text-align: center; color: var(--muted);">Loading tasks...</div></div>
         </section>
 
@@ -1108,16 +1108,16 @@ def dashboard():
                 
                 <div class="feature-card">
                     <div class="feature-icon">🤝</div>
-                    <h3 class="feature-title">Dual-Agent Mode</h3>
-                    <p class="feature-desc">Split observability between two agents. Observer sees logs and alerts. Responder sees metrics and dependencies. Neither can solve the incident alone — they must coordinate via share_finding.</p>
+                    <h3 class="feature-title">Multi-Agent Mode</h3>
+                    <p class="feature-desc">Two specialised agents collaborate on the same episode. Investigator reads logs, metrics, and runbooks then diagnoses. Responder takes remediation actions using the shared evidence log. Role violations are penalised — coordination is required.</p>
                     <div class="dual-diagram">
-                        <div class="agent-box"><div style="font-weight:700; margin-bottom:4px;">AGENT A: Observer</div><div>• alerts, logs</div></div>
-                        <div class="agent-arrow">share_finding</div>
-                        <div class="agent-box"><div style="font-weight:700; margin-bottom:4px;">AGENT B: Responder</div><div>• metrics, deps</div></div>
+                        <div class="agent-box"><div style="font-weight:700; margin-bottom:4px;">INVESTIGATOR</div><div>• read_logs, diagnose</div></div>
+                        <div class="agent-arrow">evidence_log →</div>
+                        <div class="agent-box"><div style="font-weight:700; margin-bottom:4px;">RESPONDER</div><div>• restart, rollback</div></div>
                     </div>
                     <button class="btn-green" onclick="startDualSession()">Start Session</button>
                     <div id="dual-session-info" style="margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--green); display: none; word-break: break-all;"></div>
-                    <a href="/multi-agent/sessions" class="feature-link" style="color: var(--green); margin-top: auto;">View Sessions &rarr;</a>
+                    <a href="/multi/sessions" class="feature-link" style="color: var(--green); margin-top: auto;">View Sessions &rarr;</a>
                 </div>
             </div>
         </section>
@@ -1668,7 +1668,7 @@ def list_tasks():
 @app.get("/validate")
 def validate():
     """
-    Self-validation endpoint — runs all 7 curated tasks and returns per-task scores.
+    Self-validation endpoint — runs all 10 curated tasks and returns per-task scores.
 
     Instantiates each task environment with seed=42 and runs a random agent
     for up to 30 steps. Verifies that: the environment runs without errors,
@@ -2999,7 +2999,7 @@ def progress_page():
 </div>
 <div class="page">
   <h1>Training Progress &amp; Live Performance</h1>
-  <div class="subtitle">Llama-3.1-8B fine-tuned with GRPO on 7 task types &middot; 14 actions &middot; Dense reward shaping</div>
+  <div class="subtitle">Llama-3.1-8B fine-tuned with GRPO on 10 task types &middot; 14 actions &middot; Dense reward shaping</div>
   <div class="stats-row">
     <div class="stat-card"><div class="stat-label">Live Episodes</div><div class="stat-value" id="live-eps" style="color:var(--blue)">{total_eps}</div></div>
     <div class="stat-card"><div class="stat-label">Avg Live Score</div><div class="stat-value" id="live-avg" style="color:{overall_col}">{overall:.3f}</div></div>
